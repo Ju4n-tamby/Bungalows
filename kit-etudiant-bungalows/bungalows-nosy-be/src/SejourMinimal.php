@@ -26,13 +26,7 @@ final class SejourMinimal
             if ($moisJour >= '12-24' || $moisJour <= '01-01') {
                 $periodeNoel = true;
             }
-            if (
-                ($moisJour >= '07-15' && $moisJour <= '09-15')
-                || $moisJour >= '12-15'
-                || $moisJour <= '01-05'
-            ) {
-                $hauteSaison = true;
-            }
+            $hauteSaison = $hauteSaison || Saison::coefficient($nuit->format('Y-m-d')) === 150;
         }
 
         $minimum = $periodeNoel ? 5 : ($hauteSaison ? 3 : 1);
