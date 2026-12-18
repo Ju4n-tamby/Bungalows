@@ -18,10 +18,12 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 1 | 18/12 12h57 | 1 | Vérification de disponibilité (R2) : réservations confirmées et périodes de fermeture | f763e97 | Cas de chevauchement à vérifier : Ylang 13 → 15 janvier (refus), 16 → 18 janvier (accepté); Vanille 2 → 4 mars (refus), 8 → 10 mars (accepté) | Requête SQL paramétrée; possibilité d'ignorer une réservation précise. Hash à ajouter après le commit. |
-| 2 | 18/12 14h13 | 2 | Implémentation de R8 : remise de longue durée (10 % dès 7 nuits, 15 % dès 14 nuits) | 544f3da | À vérifier avec des séjours de 6, 7, 13 et 14 nuits | Montant calculé sur le sous-total et arrondi à l’ariary |
-| 3 | 18/12 14h26 | 2 | Implémentation de R10 : choisir la remise la plus forte, priorité à la longue durée en cas d’égalité | e1d146b | À vérifier avec des cas où la remise longue durée est supérieure, où la fidélité est supérieure et où les pourcentages sont égaux | Les remises ne sont pas cumulées; montant arrondi à l’ariary |
-| 4 | 18/12 14h40 | 2 | Implémentation de R12 : calcul de l’acompte selon le délai avant l’arrivée | 15bfc27 | À vérifier : acompte de 30 % arrondi au millier supérieur et net entier si l’arrivée est dans moins de 7 jours | Acompte plafonné au net et payé en ligne |
-| 5 | 18/12 14h58 | 2 | Intégration de R8 à R12 au calcul et à l’affichage du devis | d5f630e | Exemples A et G; fidélité Faly à 8 %; remise fidélité absente en haute saison | Syntaxe PHP vérifiée et montants conformes pour ces cas |
+| 2 | 18/12 14h13 | 2 | Implémentation de R8 : remise de longue durée (10 % dès 7 nuits, 15 % dès 14 nuits) | 544f3da | 6 nuits : 0 %; 7 et 13 nuits : 10 %; 14 nuits : 15 % | Montant calculé sur le sous-total et arrondi à l’ariary |
+| 3 | 18/12 | 2 | Implémentation de R9 : remise de fidélité selon le nombre de séjours terminés, sauf en haute saison | e1d146b | Faly : 8 %; remise fidélité absente sur un séjour de haute saison | Courriel comparé sans tenir compte de la casse ni des espaces périphériques |
+| 4 | 18/12 14h26 | 2 | Implémentation de R10 : choisir la remise la plus forte, priorité à la longue durée en cas d’égalité | 4d95510 | Cas où la longue durée gagne, où la fidélité gagne et où les taux sont égaux | Les remises ne sont pas cumulées; montant arrondi à l’ariary |
+| 5 | 18/12 14h36 | 2 | Implémentation de R11 : taxe de séjour par adulte sur les sept premières nuits | 160ebf9 | 2 adultes sur 3 nuits : 12 000 Ar; 2 adultes sur 10 nuits : 28 000 Ar | Enfants exonérés; taxe payable sur place |
+| 6 | 18/12 14h40 | 2 | Implémentation de R12 : calcul de l’acompte selon le délai avant l’arrivée | 15bfc27 | Arrivée dans 6 jours : net entier; dans 7 jours : 30 % arrondi au millier supérieur | Acompte plafonné au net et payé en ligne |
+| 7 | 18/12 14h58 | 2 | Intégration de R8 à R12 au calcul et à l’affichage du devis | d5f630e | Exemples A et G; fidélité Faly à 8 %; remise fidélité absente en haute saison | Syntaxe PHP vérifiée et montants conformes pour ces cas |
 
 ## Relectures croisées
 
