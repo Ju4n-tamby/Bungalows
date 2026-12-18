@@ -21,6 +21,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 18/12 14h13 | 2 | Implémentation de R8 : remise de longue durée (10 % dès 7 nuits, 15 % dès 14 nuits) | 544f3da | À vérifier avec des séjours de 6, 7, 13 et 14 nuits | Montant calculé sur le sous-total et arrondi à l’ariary |
 | 3 | 18/12 14h26 | 2 | Implémentation de R10 : choisir la remise la plus forte, priorité à la longue durée en cas d’égalité | e1d146b | À vérifier avec des cas où la remise longue durée est supérieure, où la fidélité est supérieure et où les pourcentages sont égaux | Les remises ne sont pas cumulées; montant arrondi à l’ariary |
 | 4 | 18/12 14h40 | 2 | Implémentation de R12 : calcul de l’acompte selon le délai avant l’arrivée | 15bfc27 | À vérifier : acompte de 30 % arrondi au millier supérieur et net entier si l’arrivée est dans moins de 7 jours | Acompte plafonné au net et payé en ligne |
+| 5 | 18/12 14h58 | 2 | Intégration de R8 à R12 au calcul et à l’affichage du devis | d5f630e | Exemples A et G; fidélité Faly à 8 %; remise fidélité absente en haute saison | Syntaxe PHP vérifiée et montants conformes pour ces cas |
 
 ## Relectures croisées
 
@@ -29,7 +30,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
 | 1 |e0a94ea |si une date est invalide, la méthode continue les autres contrôles, alors que la règle 2.4 demande de n’afficher que le refus lié à la date | 08ff407 |
-| 2 | | | |
+| 2 | `8e8f4c6` | Dans `Tarification`, les nuits sont tarifées séparément et la majoration vendredi/samedi se multiplie au coefficient saisonnier | edf3b2b |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
