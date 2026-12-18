@@ -20,7 +20,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
 | 1 | | Assistant IA | Implémenter R9 : remise de fidélité selon les séjours terminés et exclue en haute saison | Gardée | Ajout d’une méthode qui compte les réservations confirmées terminées avec comparaison du courriel insensible à la casse et aux espaces périphériques | À vérifier avec les seuils de 2 et 5 séjours, une réservation non terminée et un séjour en haute saison | `e1d146b` |
-| 2 | | | | | | | |
+| 2 | 18 DEC 14:36 | Assistant IA | Implémenter la taxe de séjour R11 (2 000 Ar par adulte par nuit, limitée aux sept premières nuits) | Gardée | Ajout d’une méthode séparant la taxe des remises et indiquant le paiement sur place | À vérifier avec 2 adultes sur 3 nuits et sur plus de 7 nuits; les enfants ne sont pas comptés | `160ebf9` |
 | 3 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
