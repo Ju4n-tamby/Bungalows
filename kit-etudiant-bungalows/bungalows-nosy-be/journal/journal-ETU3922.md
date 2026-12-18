@@ -30,7 +30,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
 | 1 |e0a94ea |si une date est invalide, la méthode continue les autres contrôles, alors que la règle 2.4 demande de n’afficher que le refus lié à la date | 08ff407 |
-| 2 | | | |
+| 2 | `8e8f4c6` | Dans `Tarification`, les nuits sont tarifées séparément et la majoration vendredi/samedi se multiplie au coefficient saisonnier | edf3b2b |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
