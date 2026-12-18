@@ -19,6 +19,7 @@
 | 9 | 18/12 14h26 | 2 | Creation de la classe Tarification pour R5 | `38d82a7`| Aucun | La classe Tarification est maintenant complete |
 | 10 | 18/12 14h30 | 2 | Appeller Tarification dans index.php | `f763e97`| Test des tarifs dans la page de test: les tarifs sont correctes | La fonction Tarification est maintenant complete |
 | 11 | 18/12 14h32 | 2 | Retrait des remises ajoutés par l'IA | `57f7c58`| Aucun | La fonction Tarification est maintenant complete |
+| 12 | 18/12 14h41 | 2 | Majoration des weekends dans la fonction Tarification | `8e8f4c6`| Test des tarifs dans la page de test: les tarifs sont correctes | La fonction Tarification est maintenant complete |
 
 ## Relectures croisées
 
