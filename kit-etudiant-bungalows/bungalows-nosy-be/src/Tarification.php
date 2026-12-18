@@ -9,29 +9,20 @@ use RuntimeException;
 
 final class Tarification
 {
-    /**
-     * Calcule les prix par nuit selon la saison et le week-end (R5 et R6).
-     *
-     * @return array{erreurs: array, lignes: array, detail: array, reservable: bool}
-     */
+    /** Calcule le devis complet à partir des nuits tarifées (R5-R12). */
     public static function calculer(PDO $db, array $demande, string $jour): array
     {
         $arriveeTexte = (string) ($demande['arrivee'] ?? '');
         $departTexte = (string) ($demande['depart'] ?? '');
         $dateArrivee = Dates::lire($arriveeTexte);
         $dateDepart = Dates::lire($departTexte);
-        $dateDuJour = Dates::lire($jour);
         if (
             $dateArrivee === null
             || $dateDepart === null
             || $dateDepart <= $dateArrivee
-            || $dateDuJour === null
+            || Dates::lire($jour) === null
         ) {
             throw new InvalidArgumentException('Le calcul du devis exige des dates valides et un départ postérieur à l’arrivée.');
-        }
-        $jour = (string) ($demande['jour'] ?? '');
-        if (Dates::lire($jour) === null) {
-            throw new InvalidArgumentException('La date du jour doit être fournie au format AAAA-MM-JJ.');
         }
 
         $requete = $db->prepare('SELECT prix_base FROM bungalow WHERE id = :id');
@@ -43,6 +34,7 @@ final class Tarification
         }
 
         $nuits = Dates::nuits($arriveeTexte, $departTexte);
+        $nombreNuits = count($nuits);
         $detail = [];
         $sousTotal = 0;
         $contientHauteSaison = false;
@@ -62,10 +54,6 @@ final class Tarification
             $sousTotal += $prixNuit;
         }
 
-<<<<<<< HEAD
-=======
-        $nombreNuits = count($nuits);
->>>>>>> 0233930 (Ajout de la gestion de la date du jour dans le calcul des tarifs et des acomptes, avec validation et mise à jour des résultats retournés.)
         $remiseFidelite = Remises::fidelite(
             $db,
             (string) ($demande['email'] ?? ''),
@@ -73,27 +61,14 @@ final class Tarification
             $contientHauteSaison,
             $sousTotal
         );
-<<<<<<< HEAD
-        $remise = Remises::appliquerLaPlusForte(count($nuits), $sousTotal, $remiseFidelite);
-        $net = $sousTotal - $remise['montant'];
-        $taxe = Remises::taxeSejour((int) ($demande['adultes'] ?? 0), count($nuits));
-        $total = $net + $taxe['montant'];
-        $acompte = Remises::acompte($jour, $arriveeTexte, $net);
-=======
         $remise = Remises::appliquerLaPlusForte($nombreNuits, $sousTotal, $remiseFidelite);
         $net = $sousTotal - $remise['montant'];
         $taxe = Remises::taxeSejour((int) ($demande['adultes'] ?? 0), $nombreNuits);
-        $acompte = Remises::acompte(
-            $jour,
-            $arriveeTexte,
-            $net
-        );
->>>>>>> 0233930 (Ajout de la gestion de la date du jour dans le calcul des tarifs et des acomptes, avec validation et mise à jour des résultats retournés.)
+        $acompte = Remises::acompte($jour, $arriveeTexte, $net);
 
         $lignes = [
             ['Nombre de nuits', (string) $nombreNuits],
             ['Sous-total', $sousTotal],
-<<<<<<< HEAD
             [
                 $remise['pourcentage'] === 0
                     ? 'Remise'
@@ -102,15 +77,8 @@ final class Tarification
             ],
             ['Net', $net],
             ['Taxe de séjour (sur place)', $taxe['montant']],
-            ['Total', $total],
+            ['Total', $net + $taxe['montant']],
             ['Acompte (en ligne)', $acompte['montant']],
-=======
-            ['Remise ' . $remise['type'] . ' (' . $remise['pourcentage'] . ' %)', -$remise['montant']],
-            ['Net après remise', $net],
-            ['Taxe de séjour (payable sur place)', $taxe['montant']],
-            ['Total du séjour', $net + $taxe['montant']],
-            ['Acompte à payer en ligne', $acompte['montant']],
->>>>>>> 0233930 (Ajout de la gestion de la date du jour dans le calcul des tarifs et des acomptes, avec validation et mise à jour des résultats retournés.)
         ];
 
         return [
