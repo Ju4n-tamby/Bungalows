@@ -7,13 +7,8 @@
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-<<<<<<< HEAD
 | 1 | Validation des dates et route dans index (R1,R3,R4) | Verfication des disponibilités (R2) |
 | 2 | Tarif et majoration par saison et weekends avec verification sejour minimales (R5, R6, R7) | Remises, taxes et acomptes (R8, R3, R10, R11 et R12) |
-=======
-| 1 | Validation de la demande et route dans `index.php` (R1, R3, R4) | Vérification des disponibilités (R2) |
-| 2 | Saisons, prix week-end et séjour minimal (R5 à R7) | Remises, taxe de séjour et acompte (R8 à R12) |
->>>>>>> 3e32ec7 (Mise à jour des notes de répartition du travail et des cas limites pour clarifier les responsabilités et les exigences)
 | 3 | | |
 
 ## Architecture choisie
