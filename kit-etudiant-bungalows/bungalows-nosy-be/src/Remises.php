@@ -116,4 +116,30 @@ final class Remises
             'mode_paiement' => 'sur place',
         ];
     }
+
+    /**
+     * Calcule l'acompte en ligne (R12). À moins de 7 jours de l'arrivée,
+     * le net entier est exigé; sinon 30 % du net, arrondis au millier supérieur.
+     *
+     * @return array{montant: int, pourcentage: int, mode_paiement: string}
+     */
+    public static function acompte(string $jour, string $arrivee, int $net): array
+    {
+        if (Dates::ecartJours($jour, $arrivee) < 7) {
+            return [
+                'montant' => max($net, 0),
+                'pourcentage' => 100,
+                'mode_paiement' => 'en ligne',
+            ];
+        }
+
+        $netPositif = max($net, 0);
+        $montantArrondi = intdiv($netPositif * 30 + 99999, 100000) * 1000;
+
+        return [
+            'montant' => min($montantArrondi, $netPositif),
+            'pourcentage' => 30,
+            'mode_paiement' => 'en ligne',
+        ];
+    }
 }
