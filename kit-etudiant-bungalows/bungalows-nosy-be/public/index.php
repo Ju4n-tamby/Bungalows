@@ -89,7 +89,7 @@ Flight::route('POST /devis', function () {
 
     page([
         'saisie' => $saisie,
-        'resultat' => Tarification::calculer($db, $saisie, $jour),
+        'resultat' => Tarification::calculer($db, $saisie),
     ]);
 });
 
