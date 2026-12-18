@@ -29,7 +29,7 @@
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
 | 1 | `f763e97`| La requête SQL couvre bien les réservations confirmées et les fermetures, et permet d’ignorer une réservation.| `e0a94ea` |
-| 2 | `15bfc27`| Calculs R8 à R12 corrects aux seuils testés (6/7/13/14 nuits, égalité des remises, acompte à 6 et 7 jours, arrondi au millier). Il manque les lignes R9 et R11 dans le journal principal, et la colonne « jeu d'essai » indique « à vérifier » au lieu de ce qui a été testé.||
+| 2 | `15bfc27`| Calculs R8 à R12 corrects aux seuils testés (6/7/13/14 nuits, égalité des remises, acompte à 6 et 7 jours, arrondi au millier). Il manque les lignes R9 et R11 dans le journal principal, et la colonne « jeu d'essai » indique « à vérifier » au lieu de ce qui a été testé.| `0cf882d`|
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
