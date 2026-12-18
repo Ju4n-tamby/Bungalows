@@ -33,7 +33,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|
 | 1 |e0a94ea |si une date est invalide, la méthode continue les autres contrôles, alors que la règle 2.4 demande de n’afficher que le refus lié à la date | 08ff407 |
 | 2 | `8e8f4c6` | Dans `Tarification`, les nuits sont tarifées séparément et la majoration vendredi/samedi se multiplie au coefficient saisonnier | edf3b2b |
-| 3 | | | |
+| 3 | `6344fa5` | Dans `Annulation`, la saison est déterminée avec la nuit d’arrivée et les seuils sont doublés en haute saison, conformément à R14. À vérifier avec deux annulations 13 jours avant : arrivée le 14 juillet (30 %) et le 15 juillet (70 %), comme dans la question 5. | |
 
 ## Étiquettes de fin de niveau posées par moi
 
