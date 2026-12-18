@@ -1,9 +1,8 @@
 # Journal d'usage de l'IA individuel (exemple rempli)
 
-**Nom et prénom :** RASOA Miora
-**Numéro étudiant :** ETU2
-**Binôme avec :** RAKOTO Andrianina (ETU1)
-
+**Nom et prénom :** ANDRIANARIJAONA Harry Jones Pascal
+**Numéro étudiant :** ETU3922
+**Binôme avec :** TAMBY Juan Albertino (ETU4094)
 ## Journal
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
