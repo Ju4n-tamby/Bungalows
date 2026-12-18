@@ -97,4 +97,23 @@ final class Remises
 
         return $longueDuree;
     }
+
+    /**
+     * Calcule la taxe de séjour (R11) : 2 000 Ar par adulte pour chacune des
+     * sept premières nuits au maximum. Les enfants ne sont pas comptés.
+     * Cette taxe est distincte des remises et est payable sur place.
+     *
+     * @return array{montant: int, nuits_taxables: int, mode_paiement: string}
+     */
+    public static function taxeSejour(int $adultes, int $nombreNuits): array
+    {
+        $nuitsTaxables = min(max($nombreNuits, 0), 7);
+        $montant = max($adultes, 0) * $nuitsTaxables * 2000;
+
+        return [
+            'montant' => $montant,
+            'nuits_taxables' => $nuitsTaxables,
+            'mode_paiement' => 'sur place',
+        ];
+    }
 }
