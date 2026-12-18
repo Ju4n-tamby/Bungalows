@@ -20,6 +20,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | 18/12 12h57 | 1 | Vérification de disponibilité (R2) : réservations confirmées et périodes de fermeture | f763e97 | Cas de chevauchement à vérifier : Ylang 13 → 15 janvier (refus), 16 → 18 janvier (accepté); Vanille 2 → 4 mars (refus), 8 → 10 mars (accepté) | Requête SQL paramétrée; possibilité d'ignorer une réservation précise. Hash à ajouter après le commit. |
 | 2 | 18/12 14h13 | 1 | (R8)Implementation de remise |544f3da | | |
 | 3 | 18/12 14h26 | 2 | Implémentation de R10 : choisir la remise la plus forte, priorité à la longue durée en cas d’égalité | e1d146b | À vérifier avec des cas où la remise longue durée est supérieure, où la fidélité est supérieure et où les pourcentages sont égaux | Les remises ne sont pas cumulées; montant arrondi à l’ariary |
+| 4 | 18/12 14h40 | 2 | Implémentation de R12 : calcul de l’acompte selon le délai avant l’arrivée | 15bfc27 | À vérifier : acompte de 30 % arrondi au millier supérieur et net entier si l’arrivée est dans moins de 7 jours | Acompte plafonné au net et payé en ligne |
 
 ## Relectures croisées
 
