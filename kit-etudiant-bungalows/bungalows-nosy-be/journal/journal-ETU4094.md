@@ -9,7 +9,7 @@
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 1| 18/12 12h56 | 1 | Ajout de la route `POST /devis` | `64f303e` |  Aucun | En attent de la fonction de la personne B et ma fonction Validation |
-| 2 | | | | | | |
+| 2 | 18/12 13h04| 1| Classe ValidationDemande pour R1, R3, R4 | `e0a94ea`| Les jeux d'essai de `tp-etudiant.md` |  |
 | 3 | | | | | | |
 | 4 | | | | | | |
 
