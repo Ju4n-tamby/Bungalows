@@ -39,6 +39,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
-| 3 | `niveau-3` | |
+| 1 | `niveau-1` | a9635c3 |
+| 2 | `niveau-2` | b6ac760 |
+| 3 | `niveau-3` | 3b868fe |
