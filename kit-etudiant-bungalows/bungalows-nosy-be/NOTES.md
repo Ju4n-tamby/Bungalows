@@ -7,7 +7,7 @@
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | Validation des dates et route dans index (R1,R3,R4) | Verfication des chevauchement (R2) |
+| 1 | Validation des dates et route dans index (R1,R3,R4) | Verfication des disponibilités (R2) |
 | 2 | | |
 | 3 | | |
 
