@@ -70,4 +70,31 @@ final class Remises
             'sejours_termines' => $sejoursTermines,
         ];
     }
+
+    /**
+     * Applique R10 : les remises ne se cumulent pas et la longue durée gagne
+     * en cas d'égalité. Le montant retenu est calculé sur le sous-total.
+     *
+     * @param array{pourcentage: int} $remiseFidelite Résultat de fidelite().
+     * @return array{type: string, pourcentage: int, montant: int}
+     */
+    public static function appliquerLaPlusForte(
+        int $nombreNuits,
+        int $sousTotal,
+        array $remiseFidelite
+    ): array {
+        $longueDuree = self::longueDuree($nombreNuits, $sousTotal);
+        $pourcentageFidelite = (int) ($remiseFidelite['pourcentage'] ?? 0);
+
+        // En cas d'égalité, conserver la remise de longue durée.
+        if ($pourcentageFidelite > $longueDuree['pourcentage']) {
+            return [
+                'type' => 'fidélité',
+                'pourcentage' => $pourcentageFidelite,
+                'montant' => intdiv($sousTotal * $pourcentageFidelite + 50, 100),
+            ];
+        }
+
+        return $longueDuree;
+    }
 }
