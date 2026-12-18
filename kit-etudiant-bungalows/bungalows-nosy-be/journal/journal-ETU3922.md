@@ -24,6 +24,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 5 | 18/12 14h36 | 2 | Implémentation de R11 : taxe de séjour par adulte sur les sept premières nuits | 160ebf9 | 2 adultes sur 3 nuits : 12 000 Ar; 2 adultes sur 10 nuits : 28 000 Ar | Enfants exonérés; taxe payable sur place |
 | 6 | 18/12 14h40 | 2 | Implémentation de R12 : calcul de l’acompte selon le délai avant l’arrivée | 15bfc27 | Arrivée dans 6 jours : net entier; dans 7 jours : 30 % arrondi au millier supérieur | Acompte plafonné au net et payé en ligne |
 | 7 | 18/12 14h58 | 2 | Intégration de R8 à R12 au calcul et à l’affichage du devis | d5f630e | Exemples A et G; fidélité Faly à 8 %; remise fidélité absente en haute saison | Syntaxe PHP vérifiée et montants conformes pour ces cas |
+| 8 | 18/12 16h22 | Bonus B | Création du déclencheur SQLite anti-chevauchement | 7a159f5 | Deux `INSERT` directs : le premier est accepté, le second échoue avec `CHEVAUCHEMENT` | Protection des réservations confirmées au niveau de la base |
 
 ## Relectures croisées
 
