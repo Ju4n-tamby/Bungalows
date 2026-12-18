@@ -1,7 +1,7 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** TAMBY Juan Albertino (A) et ANDRIANARIJAONA Harry Jones Pascal (B)
+**Groupe / classe :** P18A
 
 ## Répartition du travail
 
