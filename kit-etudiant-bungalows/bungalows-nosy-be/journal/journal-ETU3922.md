@@ -18,7 +18,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | 18/12 | 1 | Vérification de disponibilité (R2) : réservations confirmées et périodes de fermeture | f763e971f7ebb8e689d7f7bddbbb5145ec773a43 | Cas de chevauchement à vérifier : Ylang 13 → 15 janvier (refus), 16 → 18 janvier (accepté); Vanille 2 → 4 mars (refus), 8 → 10 mars (accepté) | Requête SQL paramétrée; possibilité d'ignorer une réservation précise. Hash à ajouter après le commit. |
+| 1 | 18/12 | 1 | Vérification de disponibilité (R2) : réservations confirmées et périodes de fermeture | f763e97 | Cas de chevauchement à vérifier : Ylang 13 → 15 janvier (refus), 16 → 18 janvier (accepté); Vanille 2 → 4 mars (refus), 8 → 10 mars (accepté) | Requête SQL paramétrée; possibilité d'ignorer une réservation précise. Hash à ajouter après le commit. |
 | 2 | | | | | | |
 | 3 | | | | | | |
 
