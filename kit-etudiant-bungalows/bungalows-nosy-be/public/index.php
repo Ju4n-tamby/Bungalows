@@ -7,6 +7,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Disponibilite;
 use Bungalows\SejourMinimal;
+use Bungalows\Tarification;
 use Bungalows\ValidationDemande;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -88,7 +89,7 @@ Flight::route('POST /devis', function () {
 
     page([
         'saisie' => $saisie,
-        'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.'],
+        'resultat' => Tarification::calculer($db, $saisie, $jour),
     ]);
 });
 
