@@ -37,6 +37,7 @@ arrivée1 < départ2  ET  arrivée2 < départ1
 
 Par exemple, les périodes du 10 au 14 et du 14 au 16 janvier ne se chevauchent pas : 14 < 14 est faux. Le jour du départ n’est donc pas compté comme une nuit.
 2. 
+La disponibilité doit accepter une arrivée le jour du départ précédent, car le jour du départ n’est pas une nuit réservée. Par exemple, un client quitte le bungalow le 14 janvier au matin et un autre y arrive le 14 janvier après le ménage : le premier séjour ne comprend pas la nuit du 14, tandis que le second commence cette nuit-là. Les deux séjours n’ont donc aucune nuit en commun.
 
 ## Bogue le plus instructif
 

@@ -174,6 +174,7 @@ Avant de coder, complétez ce tableau à la main :
 **Question 1.** Quelle condition unique, avec deux comparaisons, couvre les quatre cas ? Un dessin de deux segments sur une droite aide beaucoup.
 
 
+
 ## Jeux d'essai
 
 Réglez la « date du jour (simulation) » sur **2026-12-18**.
