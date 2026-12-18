@@ -22,6 +22,7 @@
 | 12 | 18/12 14h41 | 2 | Majoration des weekends dans la fonction Tarification | `8e8f4c6`| Test des tarifs dans la page de test: les tarifs sont correctes | La fonction Tarification est maintenant complete |
 | 13 | 18/12 15h16 | 2 | Reponses aux question 4, 5 et repartition des travails |`f9c6979` | Aucun | Les questions sont maintenant repondues dans Notes.md |
 | 14 | 18/12 15h40 | 3 | Ajout de POST /annuler dans index.php | `180b012`| Aucun| En attente des fonctions d'annulation de R12 et R13|
+| 15 | 18/12 15h43 | 3 | Ajout de la fonction pour definir le coefficient de saison dans Annulation | `6344fa5`| Aucun | La fonction Annulation est maintenant complete |
 
 ## Relectures croisées
 
