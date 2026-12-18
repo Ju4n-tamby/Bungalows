@@ -1,31 +1,22 @@
-# Journal d'usage de l'IA individuel
+# Journal d'usage de l'IA individuel (exemple rempli)
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
-
-## Règle
-
-L'usage d'un assistant IA est **autorisé, à condition de le déclarer** dans ce journal. Vous restez responsable du code livré : vous devez pouvoir l'expliquer et le modifier en séance.
-
-À déclarer : chaque échange qui a influencé le code, les jeux d'essai, la table de décision, les notes ou les réponses aux questions. Une ligne par échange important (pas par message). Si vous n'avez pas utilisé d'IA, écrivez-le en une phrase dans la section « Journal ».
+**Nom et prénom :** TAMBY Juan Albertino
+**Numéro étudiant :** ETU4094
+**Binôme avec :** ANDRIANARIJAONA Harry Jones Pascal (ETU3922)
 
 ## Journal
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 | 13h03 | Copilot | Ecrire les erreurs specifiques pour chque confit d'annulation | Gardée | Aucun | Vérification avec les jeux d'essai | `a1b2c3d` |
+| 2 | 14h24 | Copilot | Creer une Classe tarification qui calcul le tarif avec les coefficient données par Saison | Modifié | Il a ajouté les remises par accident donc j'ai du les retirer | Dans la pagee de test, les tarifs s'affichent | `57f7c58` |
 
-## Bilan personnel (trois à cinq lignes)
+## Bilan personnel
 
-1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+1. L'IA est tres rapide pour la saisie donc les libelles d'erreurs sont bien ecrits et plus precis. Cependant, il faut verifier les resultats car l'IA peut se tromper.
+2. L'IA est fort mais aussi incontrolable si on ne pose pas des limites. Il faut donc verifier les resultats et ne pas hesiter a modifier le code genere par l'IA.
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livré.
+- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [x] Je peux expliquer l'ensemble du code livré.
