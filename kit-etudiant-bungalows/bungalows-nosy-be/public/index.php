@@ -89,7 +89,11 @@ Flight::route('POST /devis', function () {
 
     page([
         'saisie' => $saisie,
+<<<<<<< HEAD
         'resultat' => Tarification::calculer($db, $saisie, $jour),
+=======
+        'resultat' => Tarification::calculer($db, $saisie + ['jour' => $jour]),
+>>>>>>> 0233930 (Ajout de la gestion de la date du jour dans le calcul des tarifs et des acomptes, avec validation et mise à jour des résultats retournés.)
     ]);
 });
 

@@ -29,6 +29,10 @@ final class Tarification
         ) {
             throw new InvalidArgumentException('Le calcul du devis exige des dates valides et un départ postérieur à l’arrivée.');
         }
+        $jour = (string) ($demande['jour'] ?? '');
+        if (Dates::lire($jour) === null) {
+            throw new InvalidArgumentException('La date du jour doit être fournie au format AAAA-MM-JJ.');
+        }
 
         $requete = $db->prepare('SELECT prix_base FROM bungalow WHERE id = :id');
         $requete->bindValue(':id', (int) ($demande['id_bungalow'] ?? 0), PDO::PARAM_INT);
@@ -58,6 +62,10 @@ final class Tarification
             $sousTotal += $prixNuit;
         }
 
+<<<<<<< HEAD
+=======
+        $nombreNuits = count($nuits);
+>>>>>>> 0233930 (Ajout de la gestion de la date du jour dans le calcul des tarifs et des acomptes, avec validation et mise à jour des résultats retournés.)
         $remiseFidelite = Remises::fidelite(
             $db,
             (string) ($demande['email'] ?? ''),
@@ -65,15 +73,27 @@ final class Tarification
             $contientHauteSaison,
             $sousTotal
         );
+<<<<<<< HEAD
         $remise = Remises::appliquerLaPlusForte(count($nuits), $sousTotal, $remiseFidelite);
         $net = $sousTotal - $remise['montant'];
         $taxe = Remises::taxeSejour((int) ($demande['adultes'] ?? 0), count($nuits));
         $total = $net + $taxe['montant'];
         $acompte = Remises::acompte($jour, $arriveeTexte, $net);
+=======
+        $remise = Remises::appliquerLaPlusForte($nombreNuits, $sousTotal, $remiseFidelite);
+        $net = $sousTotal - $remise['montant'];
+        $taxe = Remises::taxeSejour((int) ($demande['adultes'] ?? 0), $nombreNuits);
+        $acompte = Remises::acompte(
+            $jour,
+            $arriveeTexte,
+            $net
+        );
+>>>>>>> 0233930 (Ajout de la gestion de la date du jour dans le calcul des tarifs et des acomptes, avec validation et mise à jour des résultats retournés.)
 
         $lignes = [
-            ['Nombre de nuits', (string) count($nuits)],
+            ['Nombre de nuits', (string) $nombreNuits],
             ['Sous-total', $sousTotal],
+<<<<<<< HEAD
             [
                 $remise['pourcentage'] === 0
                     ? 'Remise'
@@ -84,6 +104,13 @@ final class Tarification
             ['Taxe de séjour (sur place)', $taxe['montant']],
             ['Total', $total],
             ['Acompte (en ligne)', $acompte['montant']],
+=======
+            ['Remise ' . $remise['type'] . ' (' . $remise['pourcentage'] . ' %)', -$remise['montant']],
+            ['Net après remise', $net],
+            ['Taxe de séjour (payable sur place)', $taxe['montant']],
+            ['Total du séjour', $net + $taxe['montant']],
+            ['Acompte à payer en ligne', $acompte['montant']],
+>>>>>>> 0233930 (Ajout de la gestion de la date du jour dans le calcul des tarifs et des acomptes, avec validation et mise à jour des résultats retournés.)
         ];
 
         return [
