@@ -14,18 +14,20 @@ final class Tarification
      *
      * @return array{erreurs: array, lignes: array, detail: array, reservable: bool}
      */
-    public static function calculer(PDO $db, array $demande): array
+    public static function calculer(PDO $db, array $demande, string $jour): array
     {
         $arriveeTexte = (string) ($demande['arrivee'] ?? '');
         $departTexte = (string) ($demande['depart'] ?? '');
         $dateArrivee = Dates::lire($arriveeTexte);
         $dateDepart = Dates::lire($departTexte);
+        $dateDuJour = Dates::lire($jour);
         if (
             $dateArrivee === null
             || $dateDepart === null
             || $dateDepart <= $dateArrivee
+            || $dateDuJour === null
         ) {
-            throw new InvalidArgumentException('Le calcul saisonnier exige des dates valides et un départ postérieur à l’arrivée.');
+            throw new InvalidArgumentException('Le calcul du devis exige des dates valides et un départ postérieur à l’arrivée.');
         }
 
         $requete = $db->prepare('SELECT prix_base FROM bungalow WHERE id = :id');
@@ -39,8 +41,10 @@ final class Tarification
         $nuits = Dates::nuits($arriveeTexte, $departTexte);
         $detail = [];
         $sousTotal = 0;
+        $contientHauteSaison = false;
         foreach ($nuits as $nuit) {
             $coefficientSaison = Saison::coefficient($nuit);
+            $contientHauteSaison = $contientHauteSaison || $coefficientSaison === 150;
             $dateNuit = Dates::lire($nuit);
             if ($dateNuit === null) {
                 throw new RuntimeException('Une nuit du séjour contient une date invalide.');
@@ -54,9 +58,32 @@ final class Tarification
             $sousTotal += $prixNuit;
         }
 
+        $remiseFidelite = Remises::fidelite(
+            $db,
+            (string) ($demande['email'] ?? ''),
+            $jour,
+            $contientHauteSaison,
+            $sousTotal
+        );
+        $remise = Remises::appliquerLaPlusForte(count($nuits), $sousTotal, $remiseFidelite);
+        $net = $sousTotal - $remise['montant'];
+        $taxe = Remises::taxeSejour((int) ($demande['adultes'] ?? 0), count($nuits));
+        $total = $net + $taxe['montant'];
+        $acompte = Remises::acompte($jour, $arriveeTexte, $net);
+
         $lignes = [
             ['Nombre de nuits', (string) count($nuits)],
             ['Sous-total', $sousTotal],
+            [
+                $remise['pourcentage'] === 0
+                    ? 'Remise'
+                    : sprintf('Remise %s (%d %%)', $remise['type'], $remise['pourcentage']),
+                -$remise['montant'],
+            ],
+            ['Net', $net],
+            ['Taxe de séjour (sur place)', $taxe['montant']],
+            ['Total', $total],
+            ['Acompte (en ligne)', $acompte['montant']],
         ];
 
         return [
