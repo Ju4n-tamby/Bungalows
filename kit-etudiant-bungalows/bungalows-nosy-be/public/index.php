@@ -6,7 +6,9 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Annulation;
 use Bungalows\Base;
+use Bungalows\Dates;
 use Bungalows\Disponibilite;
+use Bungalows\ProchaineArrivee;
 use Bungalows\ReservationSecurisee;
 use Bungalows\SejourMinimal;
 use Bungalows\Tarification;
@@ -31,6 +33,7 @@ function page(array $extra = []): void
             'saisie' => [],
             'resultat' => null,
             'message' => null,
+            'libre' => null,
         ]);
 }
 
@@ -114,6 +117,28 @@ Flight::route('POST /annuler/@id', function (string $id) {
         $r['reste_du'] > 0 ? ', reste dû ' . number_format($r['reste_du'], 0, ',', ' ') . ' Ar' : ''
     );
     page(['message' => ['type' => 'ok', 'texte' => $texte]]);
+});
+
+/** Bonus A : première arrivée libre pour un bungalow, un nombre de nuits et une date de début. */
+Flight::route('POST /prochaine-arrivee', function () {
+    $d = Flight::request()->data;
+    $saisie = [
+        'id_bungalow' => (int) $d->id_bungalow,
+        'nuits' => (int) $d->nuits,
+        'debut' => (string) $d->debut,
+    ];
+    $db = Base::ouvrir();
+    $erreur = ProchaineArrivee::refus($db, $saisie['id_bungalow'], $saisie['nuits'], $saisie['debut'], jourDuFormulaire());
+    $arrivee = $erreur === null
+        ? ProchaineArrivee::chercher($db, $saisie['id_bungalow'], $saisie['nuits'], $saisie['debut'])
+        : null;
+
+    page(['libre' => [
+        'saisie' => $saisie,
+        'erreur' => $erreur,
+        'arrivee' => $arrivee,
+        'depart' => $arrivee === null ? null : Dates::ajouter($arrivee, $saisie['nuits']),
+    ]]);
 });
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :

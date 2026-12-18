@@ -59,6 +59,12 @@ Par exemple, les périodes du 10 au 14 et du 14 au 16 janvier ne se chevauchent 
 
 7. Sans transaction verrouillée, les événements peuvent être : A vérifie (libre) → B vérifie (libre) → A insère → B insère aussi. Avec `BEGIN IMMEDIATE`, A obtient le verrou avant sa vérification. B attend; après le commit de A, B obtient le verrou, vérifie à son tour, voit la réservation et ne peut pas insérer un doublon.
 
+## Bonus — déclencheur anti-chevauchement
+
+Le fichier `bonus-declencheur.sql` crée un déclencheur qui bloque un `INSERT` confirmé chevauchant une autre réservation confirmée du même bungalow, avec l’erreur `CHEVAUCHEMENT`. Les deux `INSERT` de démonstration sont commentés dans le fichier : lancer le premier, puis le second séparément; le second doit être refusé.
+
+Le déclencheur ne rend pas `BEGIN IMMEDIATE` inutile. Il protège la règle au niveau de la base, y compris pour les insertions directes, tandis que `BEGIN IMMEDIATE` verrouille l’application avant son contrôle de disponibilité et garde ce contrôle et l’insertion dans une seule transaction. L’application peut ainsi retourner un refus clair et éviter une double réservation lors de demandes simultanées.
+
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.
