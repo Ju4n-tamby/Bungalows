@@ -14,6 +14,7 @@
 ## Bilan personnel
 
 1. L'IA est tres rapide pour la saisie donc les libelles d'erreurs sont bien ecrits et plus precis. Cependant, il faut verifier les resultats car l'IA peut se tromper.
+2. L'IA est fort mais aussi incontrolable si on ne pose pas des limites. Il faut donc verifier les resultats et ne pas hesiter a modifier le code genere par l'IA.
 
 ## Déclaration
 

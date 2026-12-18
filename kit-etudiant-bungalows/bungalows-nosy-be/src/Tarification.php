@@ -10,7 +10,7 @@ use RuntimeException;
 final class Tarification
 {
     /**
-     * Calcule les prix saisonniers R5 pour une demande déjà validée.
+     * Calcule les prix par nuit selon la saison et le week-end (R5 et R6).
      *
      * @return array{erreurs: array, lignes: array, detail: array, reservable: bool}
      */
@@ -41,7 +41,15 @@ final class Tarification
         $sousTotal = 0;
         foreach ($nuits as $nuit) {
             $coefficientSaison = Saison::coefficient($nuit);
-            $prixNuit = intdiv((int) $prixBase * $coefficientSaison + 50, 100);
+            $dateNuit = Dates::lire($nuit);
+            if ($dateNuit === null) {
+                throw new RuntimeException('Une nuit du séjour contient une date invalide.');
+            }
+            $coefficientWeekEnd = in_array($dateNuit->format('N'), ['5', '6'], true) ? 120 : 100;
+            $prixNuit = intdiv(
+                (int) $prixBase * $coefficientSaison * $coefficientWeekEnd + 5000,
+                10000
+            );
             $detail[] = [$nuit, $prixNuit];
             $sousTotal += $prixNuit;
         }
