@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Bungalows;
 
+use PDO;
+
 /** Calculs des remises applicables au devis. */
 final class Remises
 {
@@ -24,6 +26,48 @@ final class Remises
             'type' => $pourcentage === 0 ? 'aucune' : 'longue durée',
             'pourcentage' => $pourcentage,
             'montant' => intdiv($sousTotal * $pourcentage + 50, 100),
+        ];
+    }
+
+    /**
+     * Calcule la remise de fidélité (R9). Le courriel est comparé sans tenir
+     * compte de la casse ni des espaces au début ou à la fin. La haute saison
+     * rend cette remise non applicable.
+     *
+     * @return array{type: string, pourcentage: int, montant: int, sejours_termines: int}
+     */
+    public static function fidelite(
+        PDO $db,
+        string $email,
+        string $jour,
+        bool $contientHauteSaison,
+        int $sousTotal
+    ): array {
+        $requete = $db->prepare(
+            "SELECT COUNT(*)
+             FROM reservation
+             WHERE statut = 'CONFIRMEE'
+               AND depart <= :jour
+               AND lower(trim(email)) = lower(trim(:email))"
+        );
+        $requete->bindValue(':jour', $jour, PDO::PARAM_STR);
+        $requete->bindValue(':email', $email, PDO::PARAM_STR);
+        $requete->execute();
+        $sejoursTermines = (int) $requete->fetchColumn();
+
+        $pourcentage = $contientHauteSaison
+            ? 0
+            : match (true) {
+                $sejoursTermines >= 5 => 8,
+                $sejoursTermines >= 2 => 5,
+                default => 0,
+            };
+
+        return [
+            'type' => $pourcentage === 0 ? 'aucune' : 'fidélité',
+            'pourcentage' => $pourcentage,
+            'montant' => intdiv($sousTotal * $pourcentage + 50, 100),
+            'sejours_termines' => $sejoursTermines,
         ];
     }
 }
