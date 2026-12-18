@@ -31,12 +31,17 @@ final class ValidationDemande
         }
         if ($jourDate === null) {
             $erreurs[] = 'La date du jour doit être une vraie date au format AAAA-MM-JJ.';
-        } elseif ($arrivee !== null && $arrivee < $jourDate) {
+        }
+        if ($erreurs !== []) {
+            return $erreurs;
+        }
+
+        if ($arrivee < $jourDate) {
             $erreurs[] = 'La date d’arrivée ne peut pas être dans le passé.';
         }
-        if ($arrivee !== null && $depart !== null && $depart <= $arrivee) {
+        if ($depart <= $arrivee) {
             $erreurs[] = 'La date de départ doit être postérieure à la date d’arrivée.';
-        } elseif ($arrivee !== null && $depart !== null && $arrivee->diff($depart)->days > 30) {
+        } elseif ($arrivee->diff($depart)->days > 30) {
             $erreurs[] = 'Un séjour ne peut pas dépasser 30 nuits.';
         }
 
