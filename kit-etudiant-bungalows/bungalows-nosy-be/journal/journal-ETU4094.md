@@ -23,6 +23,7 @@
 | 13 | 18/12 15h16 | 2 | Reponses aux question 4, 5 et repartition des travails |`f9c6979` | Aucun | Les questions sont maintenant repondues dans Notes.md |
 | 14 | 18/12 15h40 | 3 | Ajout de POST /annuler dans index.php | `180b012`| Aucun| En attente des fonctions d'annulation de R12 et R13|
 | 15 | 18/12 15h43 | 3 | Ajout de la fonction pour definir le coefficient de saison dans Annulation | `6344fa5`| Aucun | La fonction Annulation est maintenant complete |
+| 16 | 18/12 16h00 | 3 | Ajout des captures d'ecran | `dd8725c`| Aucun | Les captures d'ecran sont maintenant complete |
 
 ## Relectures croisées
 
