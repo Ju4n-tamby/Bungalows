@@ -7,19 +7,37 @@
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
+<<<<<<< HEAD
 | 1 | Validation des dates et route dans index (R1,R3,R4) | Verfication des disponibilités (R2) |
 | 2 | Tarif et majoration par saison et weekends avec verification sejour minimales (R5, R6, R7) | Remises, taxes et acomptes (R8, R3, R10, R11 et R12) |
+=======
+| 1 | Validation de la demande et route dans `index.php` (R1, R3, R4) | Vérification des disponibilités (R2) |
+| 2 | Saisons, prix week-end et séjour minimal (R5 à R7) | Remises, taxe de séjour et acompte (R8 à R12) |
+>>>>>>> 3e32ec7 (Mise à jour des notes de répartition du travail et des cas limites pour clarifier les responsabilités et les exigences)
 | 3 | | |
 
 ## Architecture choisie
 
-Classes créées dans `src/` et rôle de chacune (une ligne par classe).
+| Classe | Rôle |
+|---|---|
+| `ValidationDemande` | Contrôle les dates, la durée, les adultes et la capacité (R1, R3, R4). |
+| `Disponibilite` | Détecte par SQL les conflits avec les réservations confirmées et les fermetures (R2). |
+| `SejourMinimal` | Vérifie le nombre minimal de nuits selon Noël et la haute saison (R7). |
+| `Saison` | Renvoie le coefficient saisonnier d’une nuit (R5). |
+| `Tarification` | Calcule le prix nuit par nuit et construit le devis (R5, R6, R8 à R12). |
+| `Remises` | Calcule les remises, la taxe et l’acompte (R8 à R12). |
 
 ## Cas limites repérés (au moins 5)
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | R2 | Un séjour se termine le jour où le suivant commence | Pas de chevauchement : les périodes sont semi-ouvertes `[arrivée, départ)` | Tableau de chevauchement de la question 1; essai applicatif à confirmer |
+| 2 | R2 | Une fermeture ou réservation annulée couvre les dates demandées | La fermeture bloque; une réservation annulée ne bloque pas | Requête de disponibilité filtre `CONFIRMEE`; cas applicatifs à confirmer |
+| 3 | R5-R6 | Une nuit tombe le dernier jour d’une saison ou le premier de la suivante | Appliquer le coefficient correspondant à la date de chaque nuit | Vérifié : 14/15 juillet, 14/15 décembre et 5/6 janvier |
+| 4 | R8-R10 | Les deux remises sont disponibles ou ont le même taux | Ne pas les cumuler; retenir la plus forte, et la longue durée en cas d’égalité | Seuils de 6/7/13/14 nuits et égalité des remises testés |
+| 5 | R9 | Client fidèle avec une nuit de haute saison | La remise de fidélité ne s’applique pas | Vérifié : Faly obtient 8 % hors haute saison; aucune remise fidélité en haute saison |
+| 6 | R11 | Séjour de plus de 7 nuits ou présence d’enfants | Taxer seulement 7 nuits par adulte; enfants exonérés | Vérifié : 2 adultes, taxe 12 000 Ar sur 3 nuits et 28 000 Ar sur 10 nuits |
+| 7 | R12 | Arrivée à 6 jours ou à exactement 7 jours | À 6 jours, net entier; à 7 jours, 30 % arrondi au millier supérieur | Cas à 6 et 7 jours et arrondi au millier testés |
 
 ## Table de décision de l'annulation
 
