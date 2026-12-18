@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Disponibilite;
+use Bungalows\ReservationSecurisee;
 use Bungalows\SejourMinimal;
 use Bungalows\Tarification;
 use Bungalows\ValidationDemande;
@@ -93,8 +94,27 @@ Flight::route('POST /devis', function () {
     ]);
 });
 
+Flight::route('POST /reserver', function () {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+    $db = Base::ouvrir();
+    $resultat = ReservationSecurisee::reserver($db, $saisie, $jour);
+
+    if (!$resultat['succes']) {
+        page([
+            'saisie' => $saisie,
+            'resultat' => ['erreurs' => $resultat['erreurs']],
+        ]);
+        return;
+    }
+
+    page([
+        'saisie' => $saisie,
+        'message' => ['type' => 'ok', 'texte' => $resultat['message']],
+    ]);
+});
+
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 
 Flight::start();

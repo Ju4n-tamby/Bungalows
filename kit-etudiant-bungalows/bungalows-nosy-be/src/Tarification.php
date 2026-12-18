@@ -86,6 +86,11 @@ final class Tarification
             'lignes' => $lignes,
             'detail' => $detail,
             'reservable' => true,
+            'montants' => [
+                'net' => $net,
+                'taxe' => $taxe['montant'],
+                'acompte' => $acompte['montant'],
+            ],
         ];
     }
 }
