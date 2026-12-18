@@ -53,6 +53,12 @@ Par exemple, les périodes du 10 au 14 et du 14 au 16 janvier ne se chevauchent 
 
 4. La taxe de séjour (R11) est de 2 000 Ar par adulte et par nuit, mais elle n'est comptée que sur les 7 premières nuits. Pour F : 2 adultes × 7 nuits × 2 000 Ar = 28 000 Ar. Les nuits 8 à 14 ne sont pas taxées. La taxe ne dépend donc plus de la durée au-delà de 7 nuits, ce qui explique aussi les 28 000 Ar des exemples B, C et G. Elle n'est jamais remisée (la remise de 15 % porte uniquement sur les nuits) et elle se paie sur place.
 
+5. Pour l’arrivée du 14 juillet, hors haute saison, 13 jours avant l’arrivée correspond au palier normal de 7 à 13 jours : pénalité de 30 %. Pour l’arrivée du 15 juillet, haute saison, les seuils sont doublés : 13 jours correspond au palier de 4 à 13 jours, donc la pénalité est de 70 %.
+
+6. Un `DELETE` effacerait la trace de la réservation et de son annulation. La gérante perdrait notamment l’historique du client et les informations financières de l’annulation, comme la pénalité et le remboursement.
+
+7. Sans transaction verrouillée, les événements peuvent être : A vérifie (libre) → B vérifie (libre) → A insère → B insère aussi. Avec `BEGIN IMMEDIATE`, A obtient le verrou avant sa vérification. B attend; après le commit de A, B obtient le verrou, vérifie à son tour, voit la réservation et ne peut pas insérer un doublon.
+
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.

@@ -4,8 +4,10 @@ declare(strict_types=1);
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
+use Bungalows\Annulation;
 use Bungalows\Base;
 use Bungalows\Disponibilite;
+use Bungalows\ReservationSecurisee;
 use Bungalows\SejourMinimal;
 use Bungalows\Tarification;
 use Bungalows\ValidationDemande;
@@ -23,13 +25,13 @@ function page(array $extra = []): void
 {
     $db = Base::ouvrir();
     Flight::render('accueil', $extra + [
-        'bungalows' => $db->query('SELECT * FROM bungalow ORDER BY id')->fetchAll(),
-        'reservations' => $db->query('SELECT r.*, b.nom AS bungalow FROM reservation r JOIN bungalow b ON b.id = r.id_bungalow ORDER BY r.arrivee, r.id')->fetchAll(),
-        'jour' => jourDuFormulaire(),
-        'saisie' => [],
-        'resultat' => null,
-        'message' => null,
-    ]);
+            'bungalows' => $db->query('SELECT * FROM bungalow ORDER BY id')->fetchAll(),
+            'reservations' => $db->query('SELECT r.*, b.nom AS bungalow FROM reservation r JOIN bungalow b ON b.id = r.id_bungalow ORDER BY r.arrivee, r.id')->fetchAll(),
+            'jour' => jourDuFormulaire(),
+            'saisie' => [],
+            'resultat' => null,
+            'message' => null,
+        ]);
 }
 
 /** Lit les champs du formulaire de demande de séjour. */
@@ -93,8 +95,50 @@ Flight::route('POST /devis', function () {
     ]);
 });
 
+Flight::route('POST /annuler/@id', function (string $id) {
+    $jour = jourDuFormulaire();
+    $r = Annulation::annuler(Base::ouvrir(), (int) $id, $jour);
+
+    if (!$r['ok']) {
+        page(['message' => ['type' => 'erreur', 'texte' => $r['erreur']]]);
+        return;
+    }
+
+    $texte = sprintf(
+        'Réservation %d annulée le %s : pénalité %d %% = %s Ar, remboursement %s Ar%s.',
+        (int) $id,
+        $jour,
+        $r['pourcentage'],
+        number_format($r['penalite'], 0, ',', ' '),
+        number_format($r['remboursement'], 0, ',', ' '),
+        $r['reste_du'] > 0 ? ', reste dû ' . number_format($r['reste_du'], 0, ',', ' ') . ' Ar' : ''
+    );
+    page(['message' => ['type' => 'ok', 'texte' => $texte]]);
+});
+
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /reserver       enregistre la réservation
+Flight::route('POST /reserver', function () {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+    $db = Base::ouvrir();
+    $resultat = ReservationSecurisee::reserver($db, $saisie, $jour);
+
+    if (!$resultat['succes']) {
+        page([
+            'saisie' => $saisie,
+            'resultat' => ['erreurs' => $resultat['erreurs']],
+        ]);
+        return;
+    }
+
+    page([
+        'saisie' => $saisie,
+        'message' => ['type' => 'ok', 'texte' => $resultat['message']],
+    ]);
+});
+
+// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /annuler/@id    annule une réservation
 
 Flight::start();

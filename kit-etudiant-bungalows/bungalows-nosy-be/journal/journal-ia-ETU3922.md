@@ -18,10 +18,9 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
 | 1 | | Assistant IA | Implémenter R9 : remise de fidélité selon les séjours terminés et exclue en haute saison | Gardée | Ajout d’une méthode qui compte les réservations confirmées terminées avec comparaison du courriel insensible à la casse et aux espaces périphériques | À vérifier avec les seuils de 2 et 5 séjours, une réservation non terminée et un séjour en haute saison | `e1d146b` |
 | 2 | 18 DEC 14:36 | Assistant IA | Implémenter la taxe de séjour R11 (2 000 Ar par adulte par nuit, limitée aux sept premières nuits) | Gardée | Ajout d’une méthode séparant la taxe des remises et indiquant le paiement sur place | À vérifier avec 2 adultes sur 3 nuits et sur plus de 7 nuits; les enfants ne sont pas comptés | `160ebf9` |
-| 3 | | | | | | | |
+| 3 | 18 Dec 15:42 | Assistant IA | Implémenter R15 : contrôler la disponibilité et enregistrer la réservation dans une même transaction verrouillée | Gardée | Ajout de `ReservationSecurisee`, de la route `POST /reserver` et d’un délai d’attente SQLite; enregistrement du net, de la taxe et de l’acompte | Syntaxe PHP vérifiée; scénario de deux demandes simultanées à tester | `36e806f` |
 
 ## Bilan personnel (trois à cinq lignes)
 
@@ -31,5 +30,5 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livré.
+- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [x] Je peux expliquer l'ensemble du code livré.
