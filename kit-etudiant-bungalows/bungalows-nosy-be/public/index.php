@@ -6,6 +6,8 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Disponibilite;
+use Bungalows\SejourMinimal;
+use Bungalows\Tarification;
 use Bungalows\ValidationDemande;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -61,8 +63,12 @@ Flight::route('POST /devis', function () {
     $erreurs = ValidationDemande::refus($db, $saisie, $jour);
 
     if ($erreurs === []) {
-        $disponibilite = new Disponibilite($db);
-        if (!$disponibilite->estDisponible(
+        $refusSejourMinimal = SejourMinimal::refus($saisie['arrivee'], $saisie['depart']);
+        if ($refusSejourMinimal !== null) {
+            $erreurs[] = $refusSejourMinimal;
+        }
+
+        if (!Disponibilite::estDisponible(
             $db,
             $saisie['id_bungalow'],
             $saisie['arrivee'],
@@ -83,7 +89,7 @@ Flight::route('POST /devis', function () {
 
     page([
         'saisie' => $saisie,
-        'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.'],
+        'resultat' => Tarification::calculer($db, $saisie),
     ]);
 });
 
